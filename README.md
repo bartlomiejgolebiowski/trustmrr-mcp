@@ -71,6 +71,60 @@ Add to your Windsurf MCP config (`~/.windsurf/mcp.json`):
 
 ### 3. Restart your MCP client and start asking!
 
+## Hosted Server (HTTP)
+
+If you prefer not to run the server locally, you can use the hosted version or deploy your own.
+
+#### Claude Code CLI
+
+```bash
+claude mcp add --transport http trustmrr https://trustmrr-mcp-production.up.railway.app/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+#### GitHub Copilot (VS Code)
+
+Add to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "trustmrr": {
+      "type": "http",
+      "url": "https://trustmrr-mcp-production.up.railway.app/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+#### GitHub Copilot (IntelliJ IDEs)
+
+Go to **Settings → Tools → AI Assistant → Model Context Protocol (MCP)** and add:
+
+```json
+{
+  "servers": {
+    "trustmrr": {
+      "type": "http",
+      "url": "https://trustmrr-mcp-production.up.railway.app/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+#### Self-host on Railway
+
+1. Fork this repo
+2. Create a new Railway project → Deploy from GitHub
+3. Railway auto-detects the `Dockerfile` — no config needed
+4. The server will start on the `PORT` assigned by Railway
+
 ## Available Tools
 
 ### `list_startups`
@@ -125,8 +179,11 @@ npm install
 # Build
 npm run build
 
-# Run locally (for testing)
+# Run locally (stdio mode)
 TRUSTMRR_API_KEY=tmrr_your_key node build/index.js
+
+# Run locally (HTTP mode)
+TRUSTMRR_API_KEY=tmrr_your_key node build/index.js --http
 ```
 
 ## API
