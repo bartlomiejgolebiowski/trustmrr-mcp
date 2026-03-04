@@ -265,10 +265,23 @@ async function startHttp() {
 
     const transports = new Map<string, StreamableHTTPServerTransport>();
 
+    // Root route for visibility
+    app.get("/", (_req, res) => {
+        res.send(`
+      <h1>TrustMRR MCP Server</h1>
+      <p>Status: 🟢 Running</p>
+      <p>This is a Model Context Protocol server. To use it, connect via an MCP-compatible client like Claude Desktop, Cursor, or Claude Code.</p>
+      <p>Endpoint: <code>/mcp</code></p>
+      <p>Documentation: <a href="https://github.com/bartlomiejgolebiowski/trustmrr-mcp">GitHub</a></p>
+    `);
+    });
+
+    // Health check
     app.get("/health", (_req, res) => {
         res.json({ status: "ok", server: "trustmrr-mcp" });
     });
 
+    // Handle MCP requests (POST and GET for SSE)
     app.all("/mcp", async (req, res) => {
         // Extract API key from Authorization header
         const authHeader = req.headers.authorization;
@@ -284,7 +297,15 @@ async function startHttp() {
             return;
         }
 
-        if (req.method === "GET" || (req.method === "DELETE" && sessionId)) {
+        if (req.method === "GET") {
+            res.status(400).json({
+                error: "No active session",
+                message: "MCP HTTP transport requires a POST request to initialize a session. Direct browser access is not supported."
+            });
+            return;
+        }
+
+        if (req.method === "DELETE" && sessionId) {
             res.status(400).json({ error: "No active session" });
             return;
         }
