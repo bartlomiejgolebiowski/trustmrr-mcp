@@ -78,7 +78,7 @@ If you prefer not to run the server locally, you can use the hosted version or d
 #### Claude Code CLI
 
 ```bash
-claude mcp add --transport http trustmrr https://trustmrr-mcp-production.up.railway.app/mcp \
+claude mcp add --transport http trustmrr https://trustmrr-mcp-production-02b0.up.railway.app/mcp \
   --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -91,7 +91,7 @@ Add to `.vscode/mcp.json`:
   "servers": {
     "trustmrr": {
       "type": "http",
-      "url": "https://trustmrr-mcp-production.up.railway.app/mcp",
+      "url": "https://trustmrr-mcp-production-02b0.up.railway.app/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_KEY"
       }
@@ -109,7 +109,7 @@ Go to **Settings → Tools → AI Assistant → Model Context Protocol (MCP)** a
   "servers": {
     "trustmrr": {
       "type": "http",
-      "url": "https://trustmrr-mcp-production.up.railway.app/mcp",
+      "url": "https://trustmrr-mcp-production-02b0.up.railway.app/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_API_KEY"
       }
@@ -170,7 +170,7 @@ Once configured, try asking your AI assistant:
 
 ```bash
 # Clone the repo
-git clone https://github.com/AiToolsforStartups/trustmrr-mcp.git
+git clone https://github.com/bartlomiejgolebiowski/trustmrr-mcp.git
 cd trustmrr-mcp
 
 # Install dependencies
