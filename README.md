@@ -35,21 +35,13 @@ Add to your Claude Desktop config (`~/.config/Claude/claude_desktop_config.json`
 
 #### Cursor
 
-Add to your Cursor MCP settings (`.cursor/mcp.json`):
+1. Open **Settings** (`Cmd + ,` or `Ctrl + ,`)
+2. Go to **Features** -> **MCP**
+3. Click **+ Add Server**
+4. Set **Name** to `trustmrr`
+5. Set **Type** to `SSE`
+6. Set **URL** to: `https://trustmrr-mcp-production-02b0.up.railway.app/mcp?apiKey=YOUR_API_KEY`
 
-```json
-{
-  "mcpServers": {
-    "trustmrr": {
-      "command": "npx",
-      "args": ["-y", "trustmrr-mcp"],
-      "env": {
-        "TRUSTMRR_API_KEY": "tmrr_your_api_key"
-      }
-    }
-  }
-}
-```
 
 #### Windsurf
 
